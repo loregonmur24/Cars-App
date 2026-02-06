@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Marcas de Carros</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+        
+        /* Estilo para secciones */
+        .seccion {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Estilos para formulario */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        /* Estilos para botones */
+        .btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-agregar {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            width: 100%;
+            font-size: 18px;
+        }
+        
+        .btn-agregar:hover {
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        /* Controles */
+        .controles {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .controles .btn {
+            flex: 1;
+        }
+        
+        .btn-cargar {
+            background: linear-gradient(to right, #3498db, #2980b9);
+        }
+        
+        .btn-limpiar {
+            background: linear-gradient(to right, #95a5a6, #7f8c8d);
+        }
+        
+        /* Estilos para tabla */
+        .tabla-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        thead {
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            color: white;
+        }
+        
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Estilos para acciones */
+        .btn-eliminar {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-eliminar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* Badge para marca de lujo */
+        .badge-lujo {
+            background: linear-gradient(to right, #f39c12, #e67e22);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        /* Mensajes */
+        .mensaje {
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .mensaje-error {
+            color: #e74c3c;
+            background: #fdf2f2;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .controles {
+                flex-direction: column;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Registro de Marcas de Carros</h1>
+        
+        <!-- FORMULARIO PARA AGREGAR MARCAS -->
+        <div class="seccion fade-in">
+            <h2>➕ Agregar Nueva Marca</h2>
+            
+            <div id="mensaje-error" class="mensaje-error" style="display: none;"></div>
+            <div id="mensaje-exito" style="color: #27ae60; display: none; text-align: center; padding: 10px;">
+                ✅ Marca agregada exitosamente
+            </div>
+            
+            <div class="form-group">
+                <label for="nombre">Nombre de la marca:</label>
+                <input type="text" id="nombre" placeholder="Ej: Toyota, Ford, Tesla..." required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pais">País de origen:</label>
+                <input type="text" id="pais" placeholder="Ej: Japón, Alemania, USA..." required>
+            </div>
+            
+            <div class="form-group">
+                <label for="año">Año de fundación:</label>
+                <input type="number" id="año" placeholder="Ej: 1937, 2003..." min="1800" max="2024" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="lujo">
+                    ¿Es marca de lujo?
+                </label>
+            </div>
+            
+            <button id="btn-agregar" class="btn btn-agregar">
+                <span>🚀 Agregar Marca</span>
+            </button>
+        </div>
+        
+        <!-- LISTA DE MARCAS REGISTRADAS -->
+        <div class="seccion fade-in">
+            <h2>📋 Marcas Registradas</h2>
+            
+            <div class="controles">
+                <button id="btn-cargar" class="btn btn-cargar">
+                    <span>🔄 Cargar Marcas</span>
+                </button>
+                <button id="btn-limpiar" class="btn btn-limpiar">
+                    <span>🗑️ Limpiar Lista</span>
+                </button>
+            </div>
+            
+            <div class="tabla-container">
+                <table id="tabla-marcas">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>País</th>
+                            <th>Año</th>
+                            <th>Lujo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr>
+                            <td colspan="6" class="mensaje">
+                                ⬇️ Haz clic en "Cargar Marcas" para ver las marcas registradas
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="estadisticas" style="margin-top: 20px; padding: 15px; background: #e8f4fc; border-radius: 8px; display: none;">
+                <h3 style="margin-top: 0;">📊 Estadísticas</h3>
+                <div style="display: flex; justify-content: space-around; text-align: center;">
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #3498db;" id="total-marcas">0</div>
+                        <div>Total Marcas</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #2ecc71;" id="marcas-lujo">0</div>
+                        <div>Marcas de Lujo</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold; color: #9b59b6;" id="pais-comun">-</div>
+                        <div>País Más Común</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL de nuestra API Python
+        const API_URL = "http://localhost:5000";
+        
+        // Elementos del DOM
+        const btnAgregar = document.getElementById('btn-agregar');
+        const btnCargar = document.getElementById('btn-cargar');
+        const btnLimpiar = document.getElementById('btn-limpiar');
+        const mensajeError = document.getElementById('mensaje-error');
+        const mensajeExito = document.getElementById('mensaje-exito');
+        const cuerpoTabla = document.getElementById('cuerpo-tabla');
+        const estadisticas = document.getElementById('estadisticas');
+        
+        // Inputs del formulario
+        const inputNombre = document.getElementById('nombre');
+        const inputPais = document.getElementById('pais');
+        const inputAño = document.getElementById('año');
+        const checkboxLujo = document.getElementById('lujo');
+        
+        // =============================================
+        // FUNCIÓN: Cargar marcas desde la API
+        // =============================================
+        async function cargarMarcas() {
+            console.log("📡 Conectando a la API...");
+            
+            try {
+                // Mostrar estado de carga
+                cuerpoTabla.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="mensaje">
+                            ⏳ Cargando marcas...
+                        </td>
+                    </tr>
+                `;
+                
+                // Hacer petición GET a la API
+                const response = await fetch(API_URL + '/marcas');
+                
+                // Verificar si la respuesta es exitosa
+                if (!response.ok) {
+                    throw new Error(`Error del servidor: ${response.status}`);
+                }
+                
+                // Convertir respuesta a JSON
+                const marcas = await response.json();
+                
+                console.log(`✅ ${marcas.length} marcas cargadas`);
+                
+                // Mostrar marcas en la tabla
+                mostrarMarcas(marcas);
+                
+                // Calcular y mostrar estadísticas
+                calcularEstadisticas(marcas);
+                
+            } catch (error) {
+                console.error('❌ Error al cargar marcas:', error);
+                
+                cuerpoTabla.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="mensaje" style="color: #e74c3c;">
+                            ❌ Error al cargar marcas
+                            <br>
+                            <small>${error.message}</small>
+                            <br>
+                            <small>Asegúrate que el servidor Python esté corriendo</small>
+                        </td>
+                    </tr>
+                `;
+                
+                estadisticas.style.display = 'none';
+            }
+        }
+        
+        // =============================================
+        // FUNCIÓN: Mostrar marcas en la tabla
+        // =============================================
+        function mostrarMarcas(marcas) {
+            // Limpiar la tabla
+            cuerpoTabla.innerHTML = '';
+            
+            // Si no hay marcas
+            if (marcas.length === 0) {
+                cuerpoTabla.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="mensaje">
+                            📭 No hay marcas registradas. ¡Agrega la primera!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Crear una fila por cada marca
+            marcas.forEach(marca => {
+                const fila = document.createElement('tr');
+                fila.className = 'fade-in';
+                
+                // Determinar emoji para lujo
+                const emojiLujo = marca.es_lujo ? '💎' : '🚗';
+                const textoLujo = marca.es_lujo ? 'Sí' : 'No';
+                const claseLujo = marca.es_lujo ? 'badge-lujo' : '';
+                
+                fila.innerHTML = `
+                    <td><strong>#${marca.id}</strong></td>
+                    <td><strong>${marca.nombre}</strong></td>
+                    <td>${marca.pais} ${obtenerBandera(marca.pais)}</td>
+                    <td>${marca.año_fundacion}</td>
+                    <td><span class="${claseLujo}">${emojiLujo} ${textoLujo}</span></td>
+                    <td>
+                        <button class="btn-eliminar" onclick="eliminarMarca(${marca.id})" title="Eliminar esta marca">
+                            🗑️ Eliminar
+                        </button>
+                    </td>
+                `;
+                
+                cuerpoTabla.appendChild(fila);
+            });
+        }
+        
+        // =============================================
+        // FUNCIÓN: Agregar una nueva marca
+        // =============================================
+        async function agregarMarca() {
+            // Ocultar mensajes anteriores
+            mensajeError.style.display = 'none';
+            mensajeExito.style.display = 'none';
+            
+            // Obtener valores del formulario
+            const nombre = inputNombre.value.trim();
+            const pais = inputPais.value.trim();
+            const año = inputAño.value.trim();
+            const esLujo = checkboxLujo.checked;
+            
+            // Validaciones
+            if (!nombre || !pais || !año) {
+                mostrarError('Por favor completa todos los campos obligatorios');
+                return;
+            }
+            
+            if (isNaN(año) || año < 1800 || año > 2024) {
+                mostrarError('Por favor ingresa un año válido (entre 1800 y 2024)');
+                return;
+            }
+            
+            try {
+                // Crear objeto con los datos
+                const nuevaMarca = {
+                    nombre: nombre,
+                    pais: pais,
+                    año_fundacion: parseInt(año),
+                    es_lujo: esLujo
+                };
+                
+                console.log("Enviando nueva marca:", nuevaMarca);
+                
+                // Enviar datos a la API
+                const response = await fetch(API_URL + '/marcas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(nuevaMarca)
+                });
+                
+                // Verificar respuesta
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Error al agregar marca');
+                }
+                
+                // Mostrar mensaje de éxito
+                mensajeExito.style.display = 'block';
+                
+                // Limpiar formulario
+                limpiarFormulario();
+                
+                // Recargar la lista de marcas
+                setTimeout(() => {
+                    cargarMarcas();
+                    mensajeExito.style.display = 'none';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('❌ Error al agregar marca:', error);
+                mostrarError(error.message || 'Error al conectar con el servidor');
+            }
+        }
+        
+        // =============================================
+        // FUNCIÓN: Eliminar una marca
+        // =============================================
+        async function eliminarMarca(id) {
+            if (!confirm(`¿Estás seguro de eliminar esta marca?\nEsta acción no se puede deshacer.`)) {
+                return;
+            }
+            
+            try {
+                console.log(`🗑️ Eliminando marca ID: ${id}`);
+                
+                const response = await fetch(`${API_URL}/marcas/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Error al eliminar la marca');
+                }
+                
+                // Mostrar mensaje temporal
+                const filaOriginal = document.querySelector(`button[onclick="eliminarMarca(${id})"]`).closest('tr');
+                filaOriginal.style.opacity = '0.5';
+                filaOriginal.style.textDecoration = 'line-through';
+                
+                setTimeout(() => {
+                    cargarMarcas();
+                }, 500);
+                
+            } catch (error) {
+                console.error('❌ Error al eliminar marca:', error);
+                alert('Error al eliminar la marca: ' + error.message);
+            }
+        }
+        
+        // =============================================
+        // FUNCIONES AUXILIARES
+        // =============================================
+        
+        // Función para mostrar errores
+        function mostrarError(mensaje) {
+            mensajeError.textContent = mensaje;
+            mensajeError.style.display = 'block';
+        }
+        
+        // Función para limpiar formulario
+        function limpiarFormulario() {
+            inputNombre.value = '';
+            inputPais.value = '';
+            inputAño.value = '';
+            checkboxLujo.checked = false;
+            inputNombre.focus();
+        }
+        
+        // Función para limpiar la lista (solo frontend)
+        function limpiarLista() {
+            cuerpoTabla.innerHTML = `
+                <tr>
+                    <td colspan="6" class="mensaje">
+                        📭 Lista limpiada. Haz clic en "Cargar Marcas" para ver las marcas.
+                    </td>
+                </tr>
+            `;
+            estadisticas.style.display = 'none';
+        }
+        
+        // Función para obtener bandera según país
+        function obtenerBandera(pais) {
+            const banderas = {
+                'Japón': '🇯🇵',
+                'Alemania': '🇩🇪',
+                'USA': '🇺🇸',
+                'Estados Unidos': '🇺🇸',
+                'Italia': '🇮🇹',
+                'Francia': '🇫🇷',
+                'Reino Unido': '🇬🇧',
+                'Corea del Sur': '🇰🇷',
+                'Suecia': '🇸🇪',
+                'España': '🇪🇸',
+                'China': '🇨🇳'
+            };
+            return banderas[pais] || '🏳️';
+        }
+        
+        // Función para calcular estadísticas
+        function calcularEstadisticas(marcas) {
+            if (marcas.length === 0) {
+                estadisticas.style.display = 'none';
+                return;
+            }
+            
+            const total = marcas.length;
+            const marcasDeLujo = marcas.filter(m => m.es_lujo).length;
+            
+            // Encontrar país más común
+            const paises = {};
+            marcas.forEach(m => {
+                paises[m.pais] = (paises[m.pais] || 0) + 1;
+            });
+            
+            let paisComun = '';
+            let maxCount = 0;
+            for (const [pais, count] of Object.entries(paises)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    paisComun = pais;
+                }
+            }
+            
+            // Actualizar estadísticas en la UI
+            document.getElementById('total-marcas').textContent = total;
+            document.getElementById('marcas-lujo').textContent = marcasDeLujo;
+            document.getElementById('pais-comun').textContent = paisComun || '-';
+            
+            estadisticas.style.display = 'block';
+        }
+        
+        // =============================================
+        // EVENT LISTENERS
+        // =============================================
+        
+        // Agregar marca al hacer clic
+        btnAgregar.addEventListener('click', agregarMarca);
+        
+        // Agregar marca al presionar Enter en cualquier input
+        [inputNombre, inputPais, inputAño].forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    agregarMarca();
+                }
+            });
+        });
+        
+        // Cargar marcas
+        btnCargar.addEventListener('click', cargarMarcas);
+        
+        // Limpiar lista
+        btnLimpiar.addEventListener('click', limpiarLista);
+        
+        // Cargar marcas automáticamente al abrir la página
+        window.addEventListener('load', cargarMarcas);
+        
+        // Actualizar cada 30 segundos (opcional)
+        setInterval(cargarMarcas, 30000);
+    </script>
+</body>
+</html>
